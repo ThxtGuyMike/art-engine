@@ -41,7 +41,7 @@ const background = {
 const layerConfigurations = [
   {
     growEditionSizeTo: 10,
-    namePrefix: "Series 2", // Use to add a name to Metadata `name:`
+    namePrefix: "Drifter", // Use to add a name to Metadata `name:`
     layersOrder: [
       { name: "Background" },
       {
