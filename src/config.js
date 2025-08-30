@@ -12,63 +12,53 @@ const layersDir = path.join(basePath, "/layers");
 /*********************
  * General Options
  *********************/
-
 const description = "Enter the Yugen Drift — 2,222 Drifters across Light, Dark, and Holo.";
 const baseUri = "ipfs://NewUriToReplace";
 
 const outputJPEG = false;
 const startIndex = 0;
 
-const format = {
-  width: 1024,
-  height: 1024,
-  smoothing: true,
-};
-
-const background = {
-  generate: false,
-};
+const format = { width: 2000, height: 2000, smoothing: true };
+const background = { generate: false };
 
 /*********************
  * Layer Configurations
+ * Optional layers: add a transparent file named EXACTLY "NONE#<weight>.png" in the layer folder.
  *********************/
-
-// Split the run into 3 “base families” so skin tones match offhands & accessories
 const layerConfigurations = [
   {
     // Light family
-    growEditionSizeTo: 740, // ~1/3 of 2222
+    growEditionSizeTo: 740,
     namePrefix: "Yugen Drift",
     layersOrder: [
       { name: "Background" },
+      { name: "OffhandLight" },    // NONE for ~35%
       { name: "BaseLight" },
       { name: "ClothesLight" },
-      { name: "HeadLight" },
       { name: "EyesLight" },
       { name: "MouthLight" },
-      { name: "EarringsLight", options: { probability: 0.40 } },
-      { name: "AccessoriesLight", options: { probability: 0.50 } },
-      { name: "FacewearLight", options: { probability: 0.35 } },
-      { name: "OffhandLight", options: { probability: 0.35 } },
-      { name: "CompanionLight", options: { probability: 0.15 } },
+      { name: "EarringsLight" },   // add NONE#*.png for ~40% present
+      { name: "AccessoriesLight" },// NONE for ~50%
+      { name: "HeadLight" },
+      { name: "FacewearLight" },   // NONE for ~35
+      { name: "CompanionLight" },  // NONE for ~15%
     ],
   },
   {
     // Dark family
-    growEditionSizeTo: 1480, // cumulative (740+740)
+    growEditionSizeTo: 1480, // cumulative
     namePrefix: "Yugen Drift",
     layersOrder: [
       { name: "Background" },
+      { name: "OffhandDark" },
       { name: "BaseDark" },
       { name: "ClothesDark" },
-      { name: "HeadDark" },
       { name: "EyesDark" },
       { name: "MouthDark" },
-      { name: "EarringsDark", options: { probability: 0.40 } },
-      { name: "AccessoriesDark", options: { probability: 0.50 } },
-      { name: "FacewearDark", options: { probability: 0.35 } },
-      { name: "OffhandDark", options: { probability: 0.35 } },
-      { name: "CompanionDark", options: { probability: 0.15 } },
+      { name: "AccessoriesDark" },
+      { name: "HeadDark" },
+      { name: "FacewearDark" },
+      { name: "CompanionDark" },
     ],
   },
   {
@@ -77,16 +67,16 @@ const layerConfigurations = [
     namePrefix: "Yugen Drift",
     layersOrder: [
       { name: "Background" },
+      { name: "OffhandHolo" },
       { name: "BaseHolo" },
       { name: "ClothesHolo" },
-      { name: "HeadHolo" },
       { name: "EyesHolo" },
       { name: "MouthHolo" },
-      { name: "EarringsHolo", options: { probability: 0.40 } },
-      { name: "AccessoriesHolo", options: { probability: 0.50 } },
-      { name: "FacewearHolo", options: { probability: 0.35 } },
-      { name: "OffhandHolo", options: { probability: 0.35 } },
-      { name: "CompanionHolo", options: { probability: 0.15 } },
+      { name: "EarringsHolo" },
+      { name: "AccessoriesHolo" },
+      { name: "HeadHolo" },
+      { name: "FacewearHolo" },
+      { name: "CompanionHolo" },
     ],
   },
 ];
@@ -94,160 +84,89 @@ const layerConfigurations = [
 const shuffleLayerConfigurations = true;
 const debugLogs = true;
 
-const emptyLayerName = "NONE";
+const emptyLayerName = "NONE"; // must match the empty trait filename
 
 /*********************
- * Trait Rules
+ * Rules — INCOMPATIBLES ONLY
+ * Use clean filenames (no "#weights", no layer prefixes). The key item must live
+ * in a layer that appears earlier than any items it blocks.
  *********************/
-
-
-// Incompatibilities from Yugen Drift Trait Sheet
 const incompatible = {
   // Cookie mouth conflicts
-  "Mouth#Cookie": [
-    "Head#Cat Skull Mask",
-    "Head#Long Bun",
-    "Head#Long",
-    "Head#Man Bun",
-    "Head#Space Riders Helmet",
-  ],
+  "Cookie": ["Long Bun", "Long", "Man Bun", "Space Riders Helmet"],
 
   // Rose Flower conflicts
-  "Mouth#Rose Flower": [
-    "Companion#Bear",
-    "Head#Long Blue",
-    "Head#Long",
-    "Head#Mafia",
-    "Head#Man Bun",
-    "Head#Pimp Hat",
-    "Head#Space Riders Helmet",
+  "Rose Flower": [
+    "Bear", "Long Blue", "Long", "Mafia", "Man Bun", "Pimp Hat", "Space Riders Helmet",
   ],
 
   // Ring Chains conflict
-  "Accessories#Ring Chains": ["Clothes#Turtleneck", "Head#Messy"],
+  "Ring Chains": ["Turtleneck", "Messy"],
 
-  // Boxhead conflicts
-  "Head#Boxhead": [
-    "Facewear#Rocket Toy",
-    "Clothes#Dress Shirt 2",
-    "Head#Motor Helmet",
+  // Boxhead conflicts (blocks all facewear & some extras)
+  "Boxhead": [
+    "Rocket Toy", "Dress Shirt 2", "Motor Helmet",
+    "Monocle","Punk Glasses","Reading Glasses","Rounded Glasses",
+    "Electro Glasses","Hexagonal Glasses","Space Rebreather","Skull Mask",
+    "Snow Goggles","Future Vision","Blindfold"
   ],
 
   // Motor Helmet conflicts
-  "Head#Motor Helmet": [
-    "Accessories#Cat Skull Mask",
-    "Facewear#Space Rebreather",
-    "Offhand#Saber",
-  ],
+  "Motor Helmet": ["Cat Skull Mask", "Space Rebreather", "Saber"],
 
   // Dress Jacket conflict
-  "Clothes#Dress Jacket": ["Head#Oni Mask"],
+  "Dress Jacket": ["Oni Mask"],
 
   // Space Riders Helmet conflicts
-  "Head#Space Riders Helmet": [
-    "Facewear#Sammich",
-    "Head#Pimp Hat",
-    "Companion#Power Bear",
-    "Clothes#Crimson",
-    "Mouth#Flurry",
-    "Head#HL Cap",
-    "Head#Locs",
-    "Head#Long Bun",
-    "Head#Long",
-    "Head#Mafia",
-    "Head#Man Bun",
-    "Head#Messy",
-    "Head#Motor Helmet",
-    "Head#Oni Mask",
-    "Head#Pimp Hat",
-    "Head#Plain",
-    "Head#Short",
-    "Head#Victor",
+  "Space Riders Helmet": [
+    "Sammich","Pimp Hat","Power Bear","Crimson","Flurry","HL Cap","Locs",
+    "Long Bun","Long","Mafia","Man Bun","Messy","Motor Helmet","Oni Mask",
+    "Plain","Short","Victor",
   ],
 
   // Shadow Sword conflict
-  "Offhand#Shadow Sword": ["Head#Plain"],
+  "Shadow Sword": ["Plain"],
 
   // Puffy Penguin conflicts
-  "Companion#Puffy Penguin": [
-    "Clothes#Hoodie",
-    "Clothes#Shirt",
-    "Clothes#Suit 1",
-    "Clothes#Suit 2",
-    "Clothes#Suit 3",
-    "Clothes#Turtleneck",
-    "Accessories#Smoke Pipe",
-    "Head#Ronin Hat",
+  "Puffy Penguin": [
+    "Hoodie","Shirt","Suit 1","Suit 2","Suit 3","Turtleneck","Smoke Pipe","Ronin Hat",
   ],
 
   // Blindfold conflicts
-  "Facewear#Blindfold": [
-    "Facewear#Monocle",
-    "Facewear#Punk Glasses",
-    "Facewear#Reading Glasses",
-    "Facewear#Rounded Glasses",
-    "Facewear#Electro Glasses",
-    "Facewear#Future Vision",
-    "Facewear#Hexagonal Glasses",
-    "Companion#Slime",
+  "Blindfold": [
+    "Monocle","Punk Glasses","Reading Glasses","Rounded Glasses",
+    "Electro Glasses","Future Vision","Hexagonal Glasses","Slime",
   ],
 
   // Snow Goggles conflict
-  "Facewear#Snow Goggles": ["Facewear#Future Vision"],
+  "Snow Goggles": ["Future Vision"],
 
   // Sushi conflicts
-  "Accessories#Sushi": [
-    "Head#Long Bun",
-    "Head#Long",
-    "Head#Man Bun",
-    "Head#Motor Helmet",
-    "Head#Oni Mask",
-    "Head#Space Riders Helmet",
-  ],
+  "Sushi": ["Long Bun","Long","Man Bun","Motor Helmet","Oni Mask","Space Riders Helmet"],
 
   // Short hair conflicts
-  "Head#Short": [
-    "Facewear#Eye Patch",
-    "Facewear#Monocle",
-    "Facewear#Punk Glasses",
-    "Facewear#Reading Glasses",
-    "Facewear#Rounded Glasses",
-    "Facewear#Electro Glasses",
-    "Facewear#Future Vision",
-    "Facewear#Hexagonal Glasses",
+  "Short": [
+    "Eye Patch","Monocle","Punk Glasses","Reading Glasses",
+    "Rounded Glasses","Electro Glasses","Future Vision","Hexagonal Glasses",
   ],
 
   // Tree Blade conflict
-  "Offhand#Tree Blade": ["Head#Ronin Hat"],
+  "Tree Blade": ["Ronin Hat"],
 
   // Smoker conflicts
-  "Accessories#Smoker": [
-    "Clothes#Crimson",
-    "Head#Long",
-    "Head#Mafia",
-    "Head#Man Bun",
-    "Head#Motor Helmet",
-    "Head#Pimp Hat",
-    "Head#Space Riders Helmet",
-    "Offhand#Cig",
-    "Accessories#Smoke Pipe",
-    "Facewear#Space Rebreather",
+  "Smoker": [
+    "Crimson","Long","Mafia","Man Bun","Motor Helmet","Pimp Hat",
+    "Space Riders Helmet","Cig","Smoke Pipe","Space Rebreather",
   ],
 
   // SR Bucket Hat conflict
-  "Head#SR Bucket Hat": ["Accessories#Ramen", "Head#Space Riders Helmet"],
-
-  // Spikey Straw Hat conflict
-  "Head#Spikey Straw Hat": [],
+  "SR Bucket Hat": ["Ramen", "Space Riders Helmet"],
 };
 
-
-// Forced combos
-const forcedCombinations = {
-  "Clothes#Planetary Suit 1": ["Facewear#Space Rebreather"],
-  "Clothes#Potion Suit 2": ["Facewear#Space Rebreather"],
-  "Head#Boxhead": ["Accessories#NONE"],
-};
+/*********************
+ * Keep this defined (empty) so art-engine doesn't crash looking for it.
+ *********************/
+const forcedCombinations = {};
 
 const traitValueOverrides = {};
 const extraMetadata = {};
@@ -255,7 +174,7 @@ const extraAttributes = () => [];
 
 const hashImages = true;
 const rarityDelimiter = "#";
-const uniqueDnaTorrance = 10000;
+const uniqueDnaTorrance = 100000; // more headroom near max combos
 const useRootTraitType = true;
 
 const preview = {
@@ -283,7 +202,7 @@ module.exports = {
   emptyLayerName,
   extraAttributes,
   extraMetadata,
-  forcedCombinations,
+  forcedCombinations,   // keep exported (empty) so engine logic is happy
   format,
   hashImages,
   incompatible,
