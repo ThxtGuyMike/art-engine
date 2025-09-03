@@ -93,65 +93,47 @@ const emptyLayerName = "NONE"; // must match the empty trait filename
  *********************/
 const incompatible = {
   // Cookie mouth conflicts
-  "Cookie": ["Long Bun", "Long", "Man Bun", "Space Riders Helmet"],
+  "Cookie": ["Cat Skull Mask", "Long Bun", "Long", "Man Bun", "Space Riders Helmet"],
 
   // Rose Flower conflicts
   "Rose Flower": [
     "Bear", "Long Blue", "Long", "Mafia", "Man Bun", "Pimp Hat", "Space Riders Helmet",
   ],
 
-  // Ring Chains conflict
-  "Ring Chains": ["Turtleneck", "Messy"],
+  // Space Riders Helmet conflict
+  "Space Riders Helemet": ["Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses",
+  "Cat Skull Mask", "Electro Glasses", "Space Rebreather", "Future Vision", "Hexagonal Glasses", 
+  "Rocketman Glasses"],
 
-  // Boxhead conflicts (blocks all facewear & some extras)
-  "Boxhead": [
-    "Rocket Toy", "Dress Shirt 2", "Motor Helmet",
-    "Monocle","Punk Glasses","Reading Glasses","Rounded Glasses",
-    "Electro Glasses","Hexagonal Glasses","Space Rebreather","Skull Mask",
-    "Snow Goggles","Future Vision","Blindfold"
-  ],
+  // Boxhead conflicts (blocks all facewear)
+  "Boxhead": ["Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses",
+  "Cat Skull Mask", "Electro Glasses", "Space Rebreather", "Future Vision", "Hexagonal Glasses", 
+  "Rocketman Glasses"],
 
   // Motor Helmet conflicts
-  "Motor Helmet": ["Cat Skull Mask", "Space Rebreather", "Saber"],
+  "Motor Helmet": ["Cat Skull Mask", "Space Rebreather"],
 
-  // Dress Jacket conflict
-  "Dress Jacket": ["Oni Mask"],
-
-  // Space Riders Helmet conflicts
-  "Space Riders Helmet": [
-    "Sammich","Pimp Hat","Power Bear","Crimson","Flurry","HL Cap","Locs",
-    "Long Bun","Long","Mafia","Man Bun","Messy","Motor Helmet","Oni Mask",
-    "Plain","Short","Victor",
-  ],
-
-  // Shadow Sword conflict
-  "Shadow Sword": ["Plain"],
+  //Power'
+  "Power": ["Cat Skull Mask", "Bear", "Crimson", "Flurry", "HL Hat", "Locs",
+  "Long Bun", "Long", "Mafia", "Man Bun", "Messy", "Motor Helmet", "Oni Mask", "Pimp Hat",
+  "Plain", "Short", "Space Riders Helmet", "Victor" ],
 
   // Puffy Penguin conflicts
   "Puffy Penguin": [
-    "Hoodie","Shirt","Suit 1","Suit 2","Suit 3","Turtleneck","Smoke Pipe","Ronin Hat",
+    "Hoodie","Shirt","Suit 1","Suit 2","Suit 3","Turtleneck","Smoke Pipe",
   ],
 
   // Blindfold conflicts
-  "Blindfold": [
-    "Monocle","Punk Glasses","Reading Glasses","Rounded Glasses",
-    "Electro Glasses","Future Vision","Hexagonal Glasses","Slime",
-  ],
+  "Blindfold": ["Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses", 
+  "Electro Glasses", "Future Vision", "Hexagonal Glasses", 
+  "Rocketman Glasses"],
 
-  // Snow Goggles conflict
-  "Snow Goggles": ["Future Vision"],
+  // Eye Patch conflicts
+  "Eye Patch": ["Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses", 
+  "Electro Glasses", "Future Vision", "Hexagonal Glasses", 
+  "Rocketman Glasses"],
 
-  // Sushi conflicts
-  "Sushi": ["Long Bun","Long","Man Bun","Motor Helmet","Oni Mask","Space Riders Helmet"],
-
-  // Short hair conflicts
-  "Short": [
-    "Eye Patch","Monocle","Punk Glasses","Reading Glasses",
-    "Rounded Glasses","Electro Glasses","Future Vision","Hexagonal Glasses",
-  ],
-
-  // Tree Blade conflict
-  "Tree Blade": ["Ronin Hat"],
+ 
 
   // Smoker conflicts
   "Smoker": [
@@ -159,8 +141,7 @@ const incompatible = {
     "Space Riders Helmet","Cig","Smoke Pipe","Space Rebreather",
   ],
 
-  // SR Bucket Hat conflict
-  "SR Bucket Hat": ["Ramen", "Space Riders Helmet"],
+
 };
 
 /*********************
