@@ -26,28 +26,38 @@ const background = { generate: false };
  * Optional layers: add a transparent file named EXACTLY "NONE#<weight>.png" in the layer folder.
  *********************/
 const layerConfigurations = [
+  // ------------------- 1/1 BLOCK (editions #1–#4) -------------------
   {
-    // Light family
-    growEditionSizeTo: 740,
-    namePrefix: "Yugen Drift",
+    // Put your finished PNGs in layers/OneOfOnes/
+    // Hypers Drifter, Oni Flame, Shadow, Space Rider
+    growEditionSizeTo: 4, // <-- number of files in layers/OneOfOnes
+    namePrefix: "Drifter",
+    layersOrder: [{ name: "OneOfOnes" }], // nothing else stacks on top
+  },
+
+  // ------------------- LIGHT FAMILY -------------------
+  {
+    growEditionSizeTo: 4 + 740, // cumulative
+    namePrefix: "Drifter",
     layersOrder: [
       { name: "Background" },
-      { name: "OffhandLight" },    // NONE for ~35%
+      { name: "OffhandLight" },     // NONE for ~35%
       { name: "BaseLight" },
       { name: "ClothesLight" },
       { name: "EyesLight" },
       { name: "MouthLight" },
-      { name: "EarringsLight" },   // add NONE#*.png for ~40% present
-      { name: "AccessoriesLight" },// NONE for ~50%
+      { name: "EarringsLight" },    // NONE for ~40%
+      { name: "AccessoriesLight" }, // NONE for ~50%
       { name: "HeadLight" },
-      { name: "FacewearLight" },   // NONE for ~35
-      { name: "CompanionLight" },  // NONE for ~15%
+      { name: "FacewearLight" },    // NONE for ~35%
+      { name: "CompanionLight" },   // NONE for ~15%
     ],
   },
+
+  // ------------------- DARK FAMILY -------------------
   {
-    // Dark family
-    growEditionSizeTo: 1480, // cumulative
-    namePrefix: "Yugen Drift",
+    growEditionSizeTo: 4 + 740 + 740, // cumulative ( = 1484 )
+    namePrefix: "Drifter",
     layersOrder: [
       { name: "Background" },
       { name: "OffhandDark" },
@@ -61,10 +71,11 @@ const layerConfigurations = [
       { name: "CompanionDark" },
     ],
   },
+
+  // ------------------- HOLO FAMILY -------------------
   {
-    // Holo family
     growEditionSizeTo: 2222, // cumulative final
-    namePrefix: "Yugen Drift",
+    namePrefix: "Drifter",
     layersOrder: [
       { name: "Background" },
       { name: "OffhandHolo" },
@@ -81,9 +92,10 @@ const layerConfigurations = [
   },
 ];
 
-const shuffleLayerConfigurations = true;
-const debugLogs = true;
+// Keep 1/1s at the start (editions #1–#4)
+const shuffleLayerConfigurations = false;
 
+const debugLogs = true;
 const emptyLayerName = "NONE"; // must match the empty trait filename
 
 /*********************
@@ -100,23 +112,29 @@ const incompatible = {
     "Bear", "Long Blue", "Long", "Mafia", "Man Bun", "Pimp Hat", "Space Riders Helmet",
   ],
 
-  // Space Riders Helmet conflict
-  "Space Riders Helemet": ["Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses",
-  "Cat Skull Mask", "Electro Glasses", "Space Rebreather", "Future Vision", "Hexagonal Glasses", 
-  "Rocketman Glasses"],
+  // Space Riders Helmet conflict (note spelling in your files)
+  "Space Riders Helemet": [
+    "Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses",
+    "Cat Skull Mask", "Electro Glasses", "Space Rebreather", "Future Vision",
+    "Hexagonal Glasses", "Rocketman Glasses"
+  ],
 
   // Boxhead conflicts (blocks all facewear)
-  "Boxhead": ["Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses",
-  "Cat Skull Mask", "Electro Glasses", "Space Rebreather", "Future Vision", "Hexagonal Glasses", 
-  "Rocketman Glasses"],
+  "Boxhead": [
+    "Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses",
+    "Cat Skull Mask", "Electro Glasses", "Space Rebreather", "Future Vision",
+    "Hexagonal Glasses", "Rocketman Glasses"
+  ],
 
   // Motor Helmet conflicts
   "Motor Helmet": ["Cat Skull Mask", "Space Rebreather"],
 
-  //Power'
-  "Power": ["Cat Skull Mask", "Bear", "Crimson", "Flurry", "HL Hat", "Locs",
-  "Long Bun", "Long", "Mafia", "Man Bun", "Messy", "Motor Helmet", "Oni Mask", "Pimp Hat",
-  "Plain", "Short", "Space Riders Helmet", "Victor" ],
+  // Power (from your sheet)
+  "Power": [
+    "Cat Skull Mask", "Bear", "Crimson", "Flurry", "HL Hat", "Locs",
+    "Long Bun", "Long", "Mafia", "Man Bun", "Messy", "Motor Helmet", "Oni Mask",
+    "Pimp Hat", "Plain", "Short", "Space Riders Helmet", "Victor"
+  ],
 
   // Puffy Penguin conflicts
   "Puffy Penguin": [
@@ -124,24 +142,22 @@ const incompatible = {
   ],
 
   // Blindfold conflicts
-  "Blindfold": ["Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses", 
-  "Electro Glasses", "Future Vision", "Hexagonal Glasses", 
-  "Rocketman Glasses"],
+  "Blindfold": [
+    "Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses",
+    "Electro Glasses", "Future Vision", "Hexagonal Glasses", "Rocketman Glasses"
+  ],
 
   // Eye Patch conflicts
-  "Eye Patch": ["Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses", 
-  "Electro Glasses", "Future Vision", "Hexagonal Glasses", 
-  "Rocketman Glasses"],
-
- 
+  "Eye Patch": [
+    "Monocle", "Punk Glasses", "Reading Glasses", "Rounded Glasses",
+    "Electro Glasses", "Future Vision", "Hexagonal Glasses", "Rocketman Glasses"
+  ],
 
   // Smoker conflicts
   "Smoker": [
     "Crimson","Long","Mafia","Man Bun","Motor Helmet","Pimp Hat",
     "Space Riders Helmet","Cig","Smoke Pipe","Space Rebreather",
   ],
-
-
 };
 
 /*********************
